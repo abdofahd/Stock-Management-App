@@ -485,3 +485,35 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+
+
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+*.nupkg
+.nuget/
+
+# Logs
+*.log
+
+# Environment and secrets
+.env
+appsettings.Development.json
+
+# OS files
+.DS_Store
+Thumbs.db
+

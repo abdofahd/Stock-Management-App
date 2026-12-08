@@ -27,9 +27,13 @@ namespace WebApplication1.Controllers
             return Ok(stockDtos);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         public async Task<IActionResult> GetStockById([FromRoute] int id)
         {
+            if(!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var stock = await _stockRepository.GetStockByIdAsync(id);
             if (stock == null)
             {
@@ -41,13 +45,21 @@ namespace WebApplication1.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateStock([FromBody] CreateStockRequestDto stockDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var createdStock = await _stockRepository.CreateStockAsync(stockDto);
             return CreatedAtAction(nameof(GetStockById), new { id = createdStock.Id }, createdStock.ToStockDto());
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("{id:int}")]
         public async Task<IActionResult> UpdateStock([FromRoute] int id, [FromBody] UpdateStockRequestDto updateDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var stockModel = await _stockRepository.UpdateStockAsync(id, updateDto);
             if (stockModel == null)
             {
@@ -57,9 +69,13 @@ namespace WebApplication1.Controllers
         }
 
 
-        [HttpPatch("{id}")]
+        [HttpPatch("{id:int}")]
         public async Task<IActionResult> PatchStock([FromRoute] int id, [FromBody] PatchUpdateStockDto patchUpdateDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var stockModel = await _context.Stocks.FindAsync(id);
             if (stockModel == null)
             {
@@ -75,9 +91,13 @@ namespace WebApplication1.Controllers
             return Ok(stockModel.ToStockDto());
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteStock([FromRoute] int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var stockModel = await _stockRepository.DeleteStockAsync(id);
             if (stockModel == null)
             {

@@ -30,9 +30,13 @@ namespace WebApplication1.Controllers
         }
 
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         public async Task<IActionResult> getCommentById([FromRoute] int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var comment = await _commentRepository.GetCommentByIdAsync(id);
             if (comment == null)
             {
@@ -41,9 +45,13 @@ namespace WebApplication1.Controllers
             return Ok(comment.ToCommentDto());
         }
 
-        [HttpPost("{stockId}")]
+        [HttpPost("{stockId:int}")]
         public async Task<IActionResult> createComment([FromRoute] int stockId,[FromBody] CreateCommentRequestDto commentDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             if (!await _stockRepository.StockExists(stockId))
             {
                 return BadRequest("Stock not found");
@@ -52,9 +60,13 @@ namespace WebApplication1.Controllers
             return CreatedAtAction(nameof(getCommentById), new { id = createdComment.Id }, createdComment.ToCommentDto());
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("{id:int}")]
         public async Task<IActionResult> updateComment([FromRoute] int id, [FromBody] UpdateCommentRequestDto commentDto)
-        { 
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var updatedComment = await _commentRepository.UpdateCommentAsync(commentDto.ToCommentFromUpdateDTO(), id);
             if (updatedComment == null)
             {
@@ -63,9 +75,13 @@ namespace WebApplication1.Controllers
             return Ok(updatedComment.ToCommentDto());
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> deleteComment([FromRoute] int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var deletedComment = await _commentRepository.DeleteCommentAsync(id);
             if (deletedComment == null)
             {
