@@ -13,7 +13,7 @@ namespace WebApplication1.Services
         public TokenService(IConfiguration config)
         {
             _config = config;
-            _key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(_config["SigningKey"]));
+            _key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(_config["Jwt:SigningKey"]));
         }
 
         public string CreateToken(AppUser user)
