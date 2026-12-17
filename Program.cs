@@ -7,7 +7,7 @@ using System.Text;
 using WebApplication1.Data;
 using WebApplication1.Interfaces;
 using WebApplication1.Models;
-using WebApplication1.Repositroy;
+using WebApplication1.Repository;
 using WebApplication1.Services;
 
 var builder = WebApplication.CreateBuilder(args);

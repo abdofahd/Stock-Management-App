@@ -10,6 +10,7 @@ namespace WebApplication1.Controllers
 {
     [Route("api/stock")]
     [ApiController]
+    [Authorize]
     public class StockController : ControllerBase
     {
         private readonly AppDBContext _context;
@@ -21,7 +22,6 @@ namespace WebApplication1.Controllers
         }
 
         [HttpGet]
-        [Authorize]
         public async Task<IActionResult> GetAllStocks([FromQuery]QueryObject query)
         {
             if(!ModelState.IsValid)
@@ -78,7 +78,7 @@ namespace WebApplication1.Controllers
             stockModel.Purchase = patchUpdateDto.Purchase;
         
 
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             return Ok(stockModel.ToStockDto());
         }
 

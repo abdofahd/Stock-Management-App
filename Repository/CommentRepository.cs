@@ -5,7 +5,7 @@ using WebApplication1.Interfaces;
 using WebApplication1.Mappers;
 using WebApplication1.Models;
 
-namespace WebApplication1.Repositroy
+namespace WebApplication1.Repository
 {
     public class CommentRepository : ICommentRepository
     {

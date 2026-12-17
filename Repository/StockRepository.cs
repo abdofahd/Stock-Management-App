@@ -7,7 +7,7 @@ using WebApplication1.Mappers;
 using WebApplication1.Models;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace WebApplication1.Repositroy
+namespace WebApplication1.Repository
 {
     public class StockRepository : IStockRepository
     {
@@ -40,24 +40,31 @@ namespace WebApplication1.Repositroy
         public async Task<List<Stock>> GetAllStocksAsync(QueryObject query)
         {
             var stocks = _context.Stocks.Include(s => s.Comments).AsQueryable();
+
             if (!string.IsNullOrWhiteSpace(query.Symbol))
             {
                 stocks = stocks.Where(s => s.Symbol.Contains(query.Symbol));
             }
+
             if (!string.IsNullOrWhiteSpace(query.CompanyName))
             {
                 stocks = stocks.Where(s => s.CompanyName.Contains(query.CompanyName));
             }
-            if (!string.IsNullOrWhiteSpace(query.SortBy))
+
+            if (query.SortBy?.Equals("Symbol", StringComparison.OrdinalIgnoreCase) == true)
             {
-                if (query.SortBy.Equals("Symbol", StringComparison.OrdinalIgnoreCase))
-                {
-                    stocks = query.isDescending ? stocks.OrderByDescending(s => s.Symbol) : stocks.OrderBy(s => s.Symbol);
-                }
+                stocks = query.isDescending
+                    ? stocks.OrderByDescending(s => s.Symbol)
+                    : stocks.OrderBy(s => s.Symbol);
             }
+            else
+            {
+                stocks = stocks.OrderBy(s => s.Id);
+            }
+
             var skipNumber = (query.PageNumber - 1) * query.PageSize;
 
-            return await stocks.OrderBy(s => s.Id).Skip(skipNumber).Take(query.PageSize).ToListAsync();
+            return await stocks.Skip(skipNumber).Take(query.PageSize).ToListAsync();
         }
 
 
